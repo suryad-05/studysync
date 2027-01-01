@@ -4,6 +4,13 @@ import { NextResponse, type NextRequest } from 'next/server';
 const PUBLIC_PATHS = ['/login', '/register', '/forgot-password', '/reset-password', '/auth/callback'];
 
 export async function updateSession(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // API routes and auth callback verify auth themselves; skip duplicate getUser() round-trip here.
+  if (pathname.startsWith('/api/') || pathname === '/auth/callback') {
+    return NextResponse.next({ request });
+  }
+
   let supabaseResponse = NextResponse.next({ request });
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -32,14 +39,7 @@ export async function updateSession(request: NextRequest) {
     data: { user }
   } = await supabase.auth.getUser();
 
-  const { pathname } = request.nextUrl;
-  const isApi = pathname.startsWith('/api/');
   const isPublic = PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
-
-  if (isApi) {
-    // API routes handle their own 401 JSON responses (except /api/health).
-    return supabaseResponse;
-  }
 
   if (!user && !isPublic) {
     const redirectUrl = request.nextUrl.clone();
