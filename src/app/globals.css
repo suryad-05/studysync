@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 222 33% 96%;
+    --surface: 0 0% 100%;
+    --surface-muted: 220 27% 94%;
+    --ink: 226 42% 15%;
+    --muted: 224 16% 45%;
+    --line: 223 24% 88%;
+    --accent: 234 54% 52%;
+    --accent-soft: 234 64% 94%;
+    --success: 152 60% 34%;
+    --warning: 36 88% 42%;
+    --danger: 4 74% 48%;
+  }
+
+  .dark {
+    --bg: 226 36% 9%;
+    --surface: 226 31% 13%;
+    --surface-muted: 226 27% 17%;
+    --ink: 225 36% 93%;
+    --muted: 223 19% 65%;
+    --line: 226 22% 24%;
+    --accent: 232 82% 72%;
+    --accent-soft: 232 42% 21%;
+    --success: 152 55% 54%;
+    --warning: 40 85% 62%;
+    --danger: 4 82% 66%;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  body {
+    @apply bg-bg text-ink antialiased selection:bg-accent/20;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line/80 bg-surface p-5 shadow-card transition-colors;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surfaceMuted focus:outline-none focus:ring-2 focus:ring-accent/40 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply border-accent bg-accent text-white hover:opacity-90 dark:text-bg;
+  }
+
+  .btn-danger {
+    @apply border-danger/40 text-danger hover:bg-danger/10;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:opacity-60;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-surfaceMuted px-2.5 py-0.5 text-xs font-medium text-muted;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
