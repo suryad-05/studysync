@@ -36,7 +36,7 @@ interface AnalyticsPayload {
     totalDaysInRange: number;
     goalCompletionPct: number;
     mostProductiveDay: { day: string; label: string; seconds: number } | null;
-   https://github.com/suryad-05/studysync/edit/main/src/app/(app)/analytics/page.tsx
+   mostStudiedSubject: { name: string; color: string; seconds: number; hours: number; sessions: number } | null;
     currentStreak: number;
     longestStreak: number;
   };
